@@ -39,7 +39,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}.add{c
 </head>
 <body>
 <div id="gate" hidden style="max-width:320px;margin:20vh auto;text-align:center"><h1 style="font-size:18px">WorkLogger</h1>
-  <form id="gform"><input type="password" id="gpass" placeholder="Passcode" autofocus autocomplete="current-password" style="width:100%;padding:8px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:6px"><button style="width:100%">Unlock</button></form>
+  <form id="gform"><input type="password" id="gpass" placeholder="Password" autofocus autocomplete="current-password" style="width:100%;padding:8px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:6px"><button style="width:100%">Unlock</button></form>
   <div id="gerr" class="del small" style="margin-top:8px"></div></div>
 <div id="app">
 <header>
@@ -173,7 +173,7 @@ loadHash();if(!location.hash)F.from=iso(new Date(Date.now()-29*864e5));
 init();render();
 }
 
-// ---- passcode gate (published build only: data is AES-GCM encrypted, key = PBKDF2(passcode))
+// ---- password gate (published build only: data is AES-GCM encrypted, key = PBKDF2(password))
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function decrypt(pass){
   const E=window.WORKLOG_ENC,enc=new TextEncoder();
@@ -189,7 +189,7 @@ async function unlock(pass){
 if(window.WORKLOG_ENC){
   document.getElementById('app').hidden=true;
   const g=document.getElementById('gate');g.hidden=false;
-  const go=async p=>{try{await unlock(p);}catch(e){document.getElementById('gerr').textContent='Wrong passcode';}};
+  const go=async p=>{try{await unlock(p);}catch(e){document.getElementById('gerr').textContent='Wrong password';}};
   document.getElementById('gform').onsubmit=e=>{e.preventDefault();go(document.getElementById('gpass').value);};
   const saved=sessionStorage.getItem('wl-pass');if(saved)go(saved);
 }else{
